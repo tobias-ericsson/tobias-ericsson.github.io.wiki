@@ -19,8 +19,12 @@ docker tag devops/skeletor:latest 333277160558.dkr.ecr.eu-west-1.amazonaws.com/d
 docker push 333277160558.dkr.ecr.eu-west-1.amazonaws.com/devops/skeletor:latest
 ```
 
+On manager node
+```
+docker pull 333277160558.dkr.ecr.eu-west-1.amazonaws.com/devops/skeletor
+docker service create --name skeletor-aws -p 9014:8080 333277160558.dkr.ecr.eu-west-1.amazonaws.com/devops/skeletor   
 
-
+```
 
 ### Resources
 * https://docs.docker.com/docker-cloud/cloud-swarm/create-cloud-swarm-aws/
