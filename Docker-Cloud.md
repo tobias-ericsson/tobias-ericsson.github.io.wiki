@@ -6,6 +6,7 @@ https://cloud.docker.com/swarm/tericsson/repository
 
 ```
 export DOCKER_ID_USER="tericsson"
+docker login
 docker build -t skeletor .
 docker tag skeletor $DOCKER_ID_USER/skeletor
 docker push $DOCKER_ID_USER/skeletor
