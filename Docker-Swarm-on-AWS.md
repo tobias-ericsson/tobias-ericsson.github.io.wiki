@@ -13,6 +13,7 @@ https://eu-central-1.console.aws.amazon.com/ecs/home
 ```
 pip install --upgrade --user awscli
 aws ecr get-login --no-include-email --region eu-west-1
+docker login (with data from prev command)
 docker build -t devops/skeletor .
 docker tag devops/skeletor:latest 333277160558.dkr.ecr.eu-west-1.amazonaws.com/devops/skeletor:latest
 docker push 333277160558.dkr.ecr.eu-west-1.amazonaws.com/devops/skeletor:latest
