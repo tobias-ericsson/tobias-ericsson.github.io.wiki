@@ -8,6 +8,19 @@ After that check cloudformation at https://eu-west-1.console.aws.amazon.com/clou
 ssh -i <you key> docker@<manager node ip>
 ```
 
+### Docker Registry
+https://eu-central-1.console.aws.amazon.com/ecs/home
+```
+pip install --upgrade --user awscli
+aws ecr get-login --no-include-email --region eu-west-1
+docker build -t devops/skeletor .
+docker tag devops/skeletor:latest 333277160558.dkr.ecr.eu-west-1.amazonaws.com/devops/skeletor:latest
+docker push 333277160558.dkr.ecr.eu-west-1.amazonaws.com/devops/skeletor:latest
+```
+
+
+
+
 ### Resources
 * https://docs.docker.com/docker-cloud/cloud-swarm/create-cloud-swarm-aws/
 * https://docs.docker.com/docker-for-aws/why/#skip-the-boilerplate-and-maintenance-work
