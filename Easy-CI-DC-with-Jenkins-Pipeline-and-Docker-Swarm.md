@@ -25,7 +25,7 @@ IP_ADDR=$(hostname -I | awk -F" " '{print $1}')
 docker swarm join --token $JOIN_TOKEN --advertise-addr $IP_ADDR $(docker-machine ip swarm-1)
 ```
 
-Docker Swarm Visualizer
+#### Docker Swarm Visualizer
 ```
 docker service create \
   --name=viz \
