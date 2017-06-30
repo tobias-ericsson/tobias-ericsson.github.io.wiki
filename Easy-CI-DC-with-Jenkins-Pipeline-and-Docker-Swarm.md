@@ -44,3 +44,7 @@ install plugins
 create admin user (admin:admin)
 install plugin = Self-Organizing Swarm Plug-in Modules
 
+```
+docker service create --name jenkins-agent -e COMMAND_OPTIONS="-master http://$JENKINS_IP -username admin -password admin -labels 'docker' -executors 5" vfarcic/jenkins-swarm-agent 
+```
+
