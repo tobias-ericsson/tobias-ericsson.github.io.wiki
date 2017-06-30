@@ -1,4 +1,4 @@
-Create swarm-1, swarm-2, swarm-3
+#### Create swarm-1, swarm-2, swarm-3
 ```
 for i in 1 3; do                                                                                                                                                                                                                   
    docker-machine create -d virtualbox swarm-$i
@@ -34,12 +34,13 @@ docker service create \
   --mount=type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock \
   dockersamples/visualizer
 ```
-Jenkins
+#### Jenkins
 ```
-docker service create --name jenkins --reserve-memory 300m -p 9002:8080 -p 50000:50000 -e JENKINS_OPTS="--prefix=/jenkins" --mount "type=bind,source=$PWD/docker/jenkins,target=/var/jenkins_home" jenkins:alpine 
+docker service create --name jenkins --reserve-memory 300m -p 9002:8080 -p 50000:50000 --mount "type=bind,source=$PWD/docker/jenkins,target=/var/jenkins_home" jenkins:alpine 
 
-docker service create --name jenkins --reserve-memory 300m -p 9002:8080 -p 50000:50000 jenkins:alpine
-
-docker exec -i -t e08c35c6b799 /bin/bash
-cat /var/jenkins_home/secrets/initialAdminPassword
+cat docker/jenkins/secrets/initialAdminPassword
 ```
+install plugins
+create admin user (admin:admin)
+install plugin = Self-Organizing Swarm Plug-in Modules
+
