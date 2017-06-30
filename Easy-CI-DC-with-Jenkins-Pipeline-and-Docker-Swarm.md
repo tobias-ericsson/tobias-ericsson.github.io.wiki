@@ -34,3 +34,7 @@ docker service create \
   --mount=type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock \
   dockersamples/visualizer
 ```
+Jenkins
+```
+docker service create --name jenkins --reserve-memory 300m -p 9002:8080 -p 50000:50000 -e JENKINS_OPTS="--prefix=/jenkins" --mount "type=bind,source=$PWD/docker/jenkins,target=/var/jenkins_home" jenkins:alpine 
+```
